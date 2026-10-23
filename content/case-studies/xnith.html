@@ -1,0 +1,20 @@
+<!-- wp:zaaka/case-summary /-->
+
+<!-- wp:heading --><h2 class="wp-block-heading">What it is</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Xnith is a command centre for a ward-level ground operation in the 2026 South African municipal elections — 4,488 wards and 23,699 voting stations, built around one question: at 10:00 on election day, which station has gone quiet, and can it still be fixed by 12:00?</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>It takes ground reports, supply levels, incidents, service-delivery pressure and published results, and turns them into a ranked list of places worth sending someone. The view is mobile-first, because the people who need it on the day are not sitting at a desk.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Decisions worth naming</h2><!-- /wp:heading -->
+<!-- wp:list {"className":"is-style-ticks"} --><ul class="wp-block-list is-style-ticks">
+<!-- wp:list-item --><li><strong>One test, applied to every line of scope.</strong> Does this change a decision somebody makes within the hour, on the day itself? The backlog described about nine months of work. Six items passed. The rest was not cancelled — it was scheduled for after the election, which is the only order in which the forecasting work can be built well anyway, because the election is what produces the data it needs.</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong>"500,000 concurrent users" was taken apart rather than taken literally.</strong> Registered is not active is not concurrent. The real reporting cadence works out at roughly 56 writes a second across the day and about 1,070 at peak — which one database handles without complaint. Read the other way it buys a fan-out tier, tuned kernels and a dozen nodes, for about fifteen times the monthly bill and no additional capability.</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong>Ward boundaries move, so the schema refuses to forget.</strong> Wards were redrawn in 2000, 2006, 2011, 2016, 2021 and again for 2026. Ward 42 in 2016 is not Ward 42 in 2021, and a query joining across years on the ward alone returns something that looks exactly like a trend. Every result is stored against its delimitation vintage and cross-vintage comparison has to go through an explicit crosswalk — a view that refuses, rather than a convention people are supposed to remember.</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong>Test data that cannot be mistaken for the real thing.</strong> The system had to be demonstrable before official data was available. Every seeded row is stamped as synthetic, the loader refuses to run if real data is already present, and one command removes all of it. A plausible number with no provenance is worse than a blank screen.</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong>Ten windows, each testable on its own.</strong> Raw tables become computed views, and the views collapse into a single extract the dashboard reads. Each view is independently checkable against a small fixture with hand-computed expected values, so a wrong number can be traced to one window rather than hunted through a query.</li><!-- /wp:list-item -->
+</ul><!-- /wp:list -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">How it is built</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>PostgreSQL 16 and TypeScript on Node, with no framework and no build step beyond the compiler. The analytical work lives in the database as views rather than in application code, which is what makes it testable in isolation and fast enough to read live.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Sessions are held in the database behind HttpOnly cookies, and every route is closed unless it is explicitly opened — so a route added in a hurry is private by default rather than public by accident. It runs on a single server with scheduled backups taken off the box, which is the right size for the load once the load is measured honestly.</p><!-- /wp:paragraph -->
+
+<!-- wp:zaaka/case-quote /-->
