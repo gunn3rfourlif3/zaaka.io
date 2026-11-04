@@ -3,7 +3,12 @@
  * Title: Work grid
  * Slug: zaaka/work-grid
  * Categories: zaaka
- * Description: Latest projects pulled from the Projects post type.
+ * Description: Projects pulled from the Projects post type, in the curated order.
+ *
+ * Ordered by menu_order, not by date: the archive already honours menu_order,
+ * and ordering this grid by date meant the four most recently added projects
+ * won the homepage regardless of which four were worth leading with. Reorder
+ * by setting the order on each project; nothing here needs changing again.
  */
 ?>
 <!-- wp:group {"align":"full","className":"zk-work zk-light","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1180px","wideSize":"1180px"}} -->
@@ -21,7 +26,7 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":20,"query":{"perPage":4,"pages":1,"offset":0,"postType":"project","order":"desc","orderBy":"date","inherit":false},"align":"wide","layout":{"type":"default"}} -->
+<!-- wp:query {"queryId":20,"query":{"perPage":4,"pages":1,"offset":0,"postType":"project","order":"asc","orderBy":"menu_order","inherit":false},"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-query alignwide">
 <!-- wp:post-template {"layout":{"type":"default"}} -->
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10"} /-->
