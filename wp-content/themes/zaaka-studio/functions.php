@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZAAKA_VERSION', '1.13.0' );
+define( 'ZAAKA_VERSION', '1.13.1' );
 
 require_once get_template_directory() . '/inc/case-study.php';
 require_once get_template_directory() . '/inc/booking.php';
@@ -433,7 +433,7 @@ add_action( 'wp_head', 'zaaka_schema', 20 );
  */
 function zaaka_studio_facts_markup() {
 	$facts = array(
-		array( __( 'Studio', 'zaaka-studio' ), __( 'Design and engineering, one team', 'zaaka-studio' ) ),
+		array( __( 'We make', 'zaaka-studio' ), __( 'Platforms, websites and brand identity', 'zaaka-studio' ) ),
 		array( __( 'Based in', 'zaaka-studio' ), __( 'Johannesburg, South Africa', 'zaaka-studio' ) ),
 		array( __( 'Team', 'zaaka-studio' ), __( 'The same two people, brief to handover', 'zaaka-studio' ) ),
 		array( __( 'Engagements', 'zaaka-studio' ), __( 'Discovery Sprint, then fixed-phase builds', 'zaaka-studio' ) ),

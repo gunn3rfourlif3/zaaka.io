@@ -184,7 +184,7 @@ function zaaka_brief_email_html( $values, $post_id, $audience = 'client' ) {
 
 <?php if ( $is_client ) : ?>
 <tr><td style="padding:22px 30px 0;font-family:<?php echo ZAAKA_MAIL_FONT; ?>;font-size:13px;line-height:1.7;color:<?php echo ZAAKA_MAIL_MIST; ?>;">
-	<?php esc_html_e( 'Zaaka — a design and engineering studio in Johannesburg. We build the product, and the site that sells it.', 'zaaka-studio' ); ?><br>
+	<?php esc_html_e( 'Zaaka — a design and engineering studio in Johannesburg. Your platform. Your brand. One studio.', 'zaaka-studio' ); ?><br>
 	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" style="color:<?php echo ZAAKA_MAIL_VOLT; ?>;text-decoration:none;">zaaka.io</a>
 	&nbsp;·&nbsp;
 	<a href="mailto:<?php echo esc_attr( zaaka_brief_email() ); ?>" style="color:<?php echo ZAAKA_MAIL_VOLT; ?>;text-decoration:none;"><?php echo esc_html( zaaka_brief_email() ); ?></a>

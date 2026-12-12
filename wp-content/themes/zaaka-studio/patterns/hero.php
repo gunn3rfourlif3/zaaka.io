@@ -10,15 +10,15 @@
 <div class="wp-block-group alignfull zk-hero zk-dark has-paper-color has-void-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--60)">
 
 <!-- wp:paragraph {"className":"is-style-eyebrow zk-reveal"} -->
-<p class="is-style-eyebrow zk-reveal">Design &amp; engineering studio</p>
+<p class="is-style-eyebrow zk-reveal">Design and engineering studio</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"align":"wide","className":"zk-reveal","textColor":"paper","fontSize":"mega"} -->
-<h1 class="wp-block-heading alignwide zk-reveal has-paper-color has-text-color has-mega-font-size">We build the <span class="zk-mark">product</span>. And the <span class="zk-mark">site</span> that sells it.</h1>
+<h1 class="wp-block-heading alignwide zk-reveal has-paper-color has-text-color has-mega-font-size">Your <span class="zk-mark">platform</span>. Your <span class="zk-mark">brand</span>. One studio.</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"zk-measure zk-reveal","textColor":"mist","fontSize":"lg","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} -->
-<p class="zk-measure zk-reveal has-mist-color has-text-color has-lg-font-size" style="margin-top:var(--wp--preset--spacing--30)">Zaaka is a design and engineering studio. We turn ideas into production systems businesses run on, and build the brands around them. One team, from the first sketch to the thing your customers actually use.</p>
+<p class="zk-measure zk-reveal has-mist-color has-text-color has-lg-font-size" style="margin-top:var(--wp--preset--spacing--30)">The systems your business runs on and the brand that sells it, built in Johannesburg by one team from first sketch to production — so nothing is lost between the design and the code.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"className":"zk-reveal","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|20"}}} -->
