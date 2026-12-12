@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZAAKA_VERSION', '1.12.2' );
+define( 'ZAAKA_VERSION', '1.13.0' );
 
 require_once get_template_directory() . '/inc/case-study.php';
 require_once get_template_directory() . '/inc/booking.php';
@@ -23,6 +23,7 @@ require_once get_template_directory() . '/inc/brief-form.php';
 require_once get_template_directory() . '/inc/ping.php';
 require_once get_template_directory() . '/inc/meta.php';
 require_once get_template_directory() . '/inc/hardening.php';
+require_once get_template_directory() . '/inc/seo.php';
 
 /**
  * Theme supports.
@@ -397,6 +398,14 @@ function zaaka_schema() {
 				'name'        => get_bloginfo( 'name' ),
 				'url'         => home_url( '/' ),
 				'description' => get_bloginfo( 'description' ),
+				'email'       => 'hello@zaaka.io',
+				'logo'        => get_template_directory_uri() . '/assets/img/apple-touch-icon.png',
+				'address'     => array(
+					'@type'           => 'PostalAddress',
+					'addressLocality' => 'Johannesburg',
+					'addressCountry'  => 'ZA',
+				),
+				'areaServed'  => 'ZA',
 			),
 			array(
 				'@type'     => 'WebSite',
@@ -412,11 +421,28 @@ function zaaka_schema() {
 }
 add_action( 'wp_head', 'zaaka_schema', 20 );
 
-/**
- * A skip link that actually goes somewhere. WCAG 2.4.1.
+/*
+ * Skip link: core prints one for block themes (WCAG 2.4.1), pointing at the
+ * same target. The theme's own copy, kept until 1.12, made screen readers
+ * announce two.
  */
-function zaaka_skip_link() {
-	echo '<a class="zaaka-skip-link screen-reader-text" href="#wp--skip-link--target">' .
-		esc_html__( 'Skip to content', 'zaaka-studio' ) . '</a>';
+
+/**
+ * The studio's plain facts, shown as a ruled strip in the hero. One list so the
+ * hero and the standalone "Studio facts" pattern never disagree.
+ */
+function zaaka_studio_facts_markup() {
+	$facts = array(
+		array( __( 'Studio', 'zaaka-studio' ), __( 'Design and engineering, one team', 'zaaka-studio' ) ),
+		array( __( 'Based in', 'zaaka-studio' ), __( 'Johannesburg, South Africa', 'zaaka-studio' ) ),
+		array( __( 'Team', 'zaaka-studio' ), __( 'The same two people, brief to handover', 'zaaka-studio' ) ),
+		array( __( 'Engagements', 'zaaka-studio' ), __( 'Discovery Sprint, then fixed-phase builds', 'zaaka-studio' ) ),
+		array( __( 'You keep', 'zaaka-studio' ), __( 'The code, the accounts and the documentation', 'zaaka-studio' ) ),
+	);
+	$cells = '';
+	foreach ( $facts as $fact ) {
+		$cells .= '<div class="zk-facts__cell"><dt>' . esc_html( $fact[0] ) . '</dt><dd>' . esc_html( $fact[1] ) . '</dd></div>';
+	}
+	return '<dl class="zk-facts alignwide">' . $cells . '</dl>';
 }
-add_action( 'wp_body_open', 'zaaka_skip_link', 1 );
+

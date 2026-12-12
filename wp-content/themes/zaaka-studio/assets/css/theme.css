@@ -21,13 +21,14 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 
 /* ------------------------------------------------------------- skip link -- */
 
-.zaaka-skip-link:focus {
+.zaaka-skip-link:focus,
+.skip-link.screen-reader-text:focus {
 	background: var(--wp--preset--color--volt);
 	color: var(--wp--preset--color--void);
 	clip: auto !important; clip-path: none;
 	display: block; font-size: var(--wp--preset--font-size--sm); font-weight: 700;
 	height: auto; left: 1rem; top: 1rem; padding: .8rem 1.4rem;
-	border-radius: 999px; text-decoration: none; width: auto; z-index: 100000;
+	border-radius: 2px; text-decoration: none; width: auto; z-index: 100000;
 }
 
 /* ---------------------------------------------------------- focus states -- */
@@ -59,7 +60,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .wp-block-group.is-style-card {
 	background: var(--wp--preset--color--paper);
 	border: 1px solid var(--wp--preset--color--line);
-	border-radius: 14px;
+	border-radius: 2px;
 	padding: var(--wp--preset--spacing--30);
 	height: 100%;
 	transition: transform .35s var(--zk-ease-out), box-shadow .35s var(--zk-ease-out), border-color .25s;
@@ -73,7 +74,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .wp-block-group.is-style-panel {
 	background: var(--wp--preset--color--surface);
 	border: 1px solid var(--wp--preset--color--hairline);
-	border-radius: 14px;
+	border-radius: 2px;
 	padding: var(--wp--preset--spacing--30);
 	height: 100%;
 	transition: transform .35s var(--zk-ease-out), border-color .25s, background .25s;
@@ -255,7 +256,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	letter-spacing: -.02em; color: var(--wp--preset--color--mist);
 }
 .zk-marquee__item::after {
-	content: ""; width: 6px; height: 6px; border-radius: 50%;
+	content: ""; width: 6px; height: 6px; border-radius: 0;
 	background: var(--wp--preset--color--volt); flex: none;
 }
 @keyframes zk-scroll { to { transform: translate3d(-50%, 0, 0); } }
@@ -269,10 +270,14 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	display: block; margin-bottom: .9rem;
 }
 .zk-light .zk-num { color: var(--wp--preset--color--moss); }
+/* Volt on paper is 1.3:1. In page content the label sits on paper unless a
+   dark band says otherwise. */
+.wp-block-post-content .zk-num { color: var(--wp--preset--color--moss); }
+.wp-block-post-content :is(.zk-dark, .is-style-band) .zk-num { color: var(--wp--preset--color--volt); }
 
 .zk-stat {
 	font-family: var(--wp--preset--font-family--display);
-	font-size: var(--wp--preset--font-size--xxxl); font-weight: 800;
+	font-size: var(--wp--preset--font-size--xxxl); font-weight: 600;
 	line-height: 1; letter-spacing: -.045em;
 }
 
@@ -280,7 +285,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 
 .zk-mock {
 	border: 1px solid var(--wp--preset--color--hairline);
-	border-radius: 14px; overflow: hidden;
+	border-radius: 2px; overflow: hidden;
 	background: var(--wp--preset--color--surface);
 	box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
 	transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
@@ -292,19 +297,20 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	padding: .7rem .9rem; border-bottom: 1px solid var(--wp--preset--color--hairline);
 	background: var(--wp--preset--color--surface-2);
 }
-.zk-mock__dot { width: 8px; height: 8px; border-radius: 50%; background: #3A4353; }
+.zk-mock__dot { width: 8px; height: 8px; border-radius: 0; background: #3A4353; }
 .zk-mock__body { padding: 1.1rem; display: grid; gap: .75rem; }
 .zk-mock__row {
 	display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem;
-	padding: .7rem .85rem; border-radius: 9px; background: rgba(255, 255, 255, .035);
+	padding: .7rem .85rem; border-radius: 2px; background: rgba(255, 255, 255, .035);
 	font-size: var(--wp--preset--font-size--xs); color: var(--wp--preset--color--mist);
 }
 .zk-mock__pill {
 	font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-	padding: .22rem .6rem; border-radius: 999px;
+	padding: .22rem .6rem; border-radius: 2px;
 	background: rgba(203, 249, 76, .16); color: var(--wp--preset--color--volt);
 }
-.zk-mock__pill--warn { background: rgba(255, 106, 61, .18); color: var(--wp--preset--color--coral); }
+/* Coral text on its own 18% tint measures 4.46:1 at 11px; a lighter coral clears 4.5. */
+.zk-mock__pill--warn { background: rgba(255, 106, 61, .18); color: #FF8A63; }
 .zk-mock__chart { display: flex; align-items: flex-end; gap: .35rem; height: 62px; padding: 0 .2rem; }
 .zk-mock__chart i {
 	flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(var(--wp--preset--color--volt), rgba(203, 249, 76, .25));
@@ -333,7 +339,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 
 .zk-work .wp-block-post-featured-image {
 	width: 100%; margin: 0 0 1.4rem;
-	overflow: hidden; border-radius: 14px;
+	overflow: hidden; border-radius: 2px;
 	border: 1px solid var(--wp--preset--color--line);
 	background: var(--wp--preset--color--chalk);
 	transition: transform .5s var(--zk-ease-out), box-shadow .5s var(--zk-ease-out),
@@ -506,7 +512,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-case__media.zk-case__media {
 	margin-top: calc(-1 * var(--wp--preset--spacing--60));
 	margin-bottom: var(--wp--preset--spacing--50);
-	border-radius: 16px; overflow: hidden;
+	border-radius: 2px; overflow: hidden;
 	border: 1px solid var(--wp--preset--color--hairline);
 	box-shadow: 0 30px 80px rgba(7, 8, 10, .28);
 	background: var(--wp--preset--color--surface);
@@ -586,7 +592,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 @media (max-width: 781px) {
 	.zk-case__media.zk-case__media {
 		margin-top: calc(-1 * var(--wp--preset--spacing--50));
-		border-radius: 12px;
+		border-radius: 2px;
 	}
 	.zk-case__title.zk-case__title { max-width: none; }
 }
@@ -621,13 +627,13 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-summary__figures li {
 	background: var(--wp--preset--color--chalk);
 	border: 1px solid var(--wp--preset--color--line);
-	border-radius: 14px; padding: 1.2rem 1.3rem;
+	border-radius: 2px; padding: 1.2rem 1.3rem;
 }
 .zk-summary__figure {
 	display: block;
 	font-family: var(--wp--preset--font-family--display);
 	font-size: var(--wp--preset--font-size--xxxl);
-	font-weight: 800; letter-spacing: -.04em; line-height: 1;
+	font-weight: 600; letter-spacing: -.04em; line-height: 1;
 	color: var(--wp--preset--color--ink);
 }
 .zk-summary__label {
@@ -646,7 +652,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	background: var(--wp--preset--color--chalk);
 	border: 1px solid var(--wp--preset--color--line);
 	border-left: 4px solid var(--wp--preset--color--volt);
-	border-radius: 14px;
+	border-radius: 2px;
 }
 .zk-quote blockquote { margin: 0; }
 .zk-quote blockquote p {
@@ -674,7 +680,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-sprint__price strong {
 	font-family: var(--wp--preset--font-family--display);
 	font-size: var(--wp--preset--font-size--xxxl);
-	font-weight: 800; letter-spacing: -.04em; line-height: 1;
+	font-weight: 600; letter-spacing: -.04em; line-height: 1;
 	color: var(--wp--preset--color--ink);
 }
 .zk-sprint__card.zk-sprint__card { height: auto; }
@@ -732,7 +738,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 /* A ghost numeral gives the column weight without competing with the title. */
 .zk-step .zk-num {
 	font-size: var(--wp--preset--font-size--xxl);
-	font-weight: 800; letter-spacing: -.04em; line-height: 1;
+	font-weight: 600; letter-spacing: -.04em; line-height: 1;
 	color: var(--wp--preset--color--muted);
 	margin-bottom: .7rem;
 	transition: color .4s;
@@ -772,14 +778,14 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-chips span {
 	display: inline-flex; align-items: center; gap: .55rem;
 	border: 1px solid var(--wp--preset--color--hairline);
-	border-radius: 999px; padding: .72rem 1.3rem;
+	border-radius: 2px; padding: .72rem 1.3rem;
 	background: rgba(255, 255, 255, .022);
 	font-size: var(--wp--preset--font-size--sm); color: var(--wp--preset--color--mist);
 	transition: border-color .3s, color .3s, background .3s,
 	            transform .35s var(--zk-ease-out);
 }
 .zk-chips span::before {
-	content: ""; width: 5px; height: 5px; border-radius: 50%;
+	content: ""; width: 5px; height: 5px; border-radius: 0;
 	background: var(--wp--preset--color--hairline);
 	transition: background .3s, transform .35s var(--zk-ease-out);
 }
@@ -823,7 +829,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-dark .zk-meta { color: var(--wp--preset--color--mist); }
 
 .zk-status {
-	display: inline-block; border-radius: 999px;
+	display: inline-block; border-radius: 2px;
 	padding: .28rem .8rem;
 	font-size: var(--wp--preset--font-size--xs); font-weight: 700;
 	letter-spacing: .08em; text-transform: uppercase;
@@ -939,7 +945,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-notice {
 	border: 1px solid var(--wp--preset--color--hairline);
 	border-left: 2px solid var(--wp--preset--color--coral);
-	border-radius: 12px; padding: 1rem 1.2rem;
+	border-radius: 2px; padding: 1rem 1.2rem;
 	margin-bottom: var(--wp--preset--spacing--30);
 	font-size: var(--wp--preset--font-size--sm);
 	color: var(--wp--preset--color--mist);
@@ -998,7 +1004,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-brief-form .zk-chip {
 	display: inline-flex; align-items: center; gap: .55rem;
 	border: 1px solid var(--wp--preset--color--hairline);
-	border-radius: 999px; padding: .72rem 1.3rem;
+	border-radius: 2px; padding: .72rem 1.3rem;
 	background: rgba(255, 255, 255, .022);
 	font-size: var(--wp--preset--font-size--sm);
 	color: var(--wp--preset--color--mist);
@@ -1006,7 +1012,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	transition: border-color .3s, color .3s, background .3s, transform .35s var(--zk-ease-out);
 }
 .zk-brief-form .zk-chip::before {
-	content: ""; width: 5px; height: 5px; border-radius: 50%; flex: none;
+	content: ""; width: 5px; height: 5px; border-radius: 0; flex: none;
 	background: var(--wp--preset--color--hairline);
 	transition: background .3s, transform .35s var(--zk-ease-out);
 }
@@ -1037,7 +1043,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 
 .zk-chip__tag {
 	font-size: .625rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-	padding: .12rem .45rem; border-radius: 999px;
+	padding: .12rem .45rem; border-radius: 2px;
 	animation: zk-tag-in .3s var(--zk-ease-out) both;
 }
 @keyframes zk-tag-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
@@ -1051,7 +1057,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	margin-top: var(--wp--preset--spacing--20);
 }
 .zk-legend span { display: inline-flex; align-items: center; gap: .4rem; }
-.zk-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.zk-legend i { width: 7px; height: 7px; border-radius: 0; display: inline-block; }
 .zk-legend__must { background: var(--wp--preset--color--volt); }
 .zk-legend__later { background: var(--wp--preset--color--mist); }
 .zk-legend__no { background: var(--wp--preset--color--hairline); }
@@ -1063,7 +1069,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	cursor: pointer; display: flex; align-items: flex-start; gap: 1rem;
 	background: var(--wp--preset--color--surface);
 	border: 1px solid var(--wp--preset--color--hairline);
-	border-radius: 14px; padding: 1.15rem 1.35rem;
+	border-radius: 2px; padding: 1.15rem 1.35rem;
 	transition: transform .35s var(--zk-ease-out), border-color .25s, background .25s, opacity .4s;
 }
 .zk-brief-form .zk-route:hover {
@@ -1094,7 +1100,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-brief-form .zk-textarea {
 	width: 100%; background: var(--wp--preset--color--surface);
 	border: 1px solid var(--wp--preset--color--hairline);
-	border-radius: 12px; padding: .85rem 1rem;
+	border-radius: 2px; padding: .85rem 1rem;
 	color: var(--wp--preset--color--paper);
 	font-size: var(--wp--preset--font-size--md); font-family: inherit;
 	transition: border-color .25s, background .25s;
@@ -1168,7 +1174,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	border-top: 1px solid var(--wp--preset--color--hairline);
 }
 .zk-btn {
-	border-radius: 999px; padding: .95rem 1.9rem; cursor: pointer;
+	border-radius: 2px; padding: .95rem 1.9rem; cursor: pointer;
 	font-size: var(--wp--preset--font-size--sm); font-weight: 700;
 	letter-spacing: -.01em; border: 1px solid transparent;
 	font-family: inherit; text-decoration: none; display: inline-block;
@@ -1191,7 +1197,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-brief-panel {
 	background: var(--wp--preset--color--surface);
 	border: 1px solid var(--wp--preset--color--hairline);
-	border-radius: 14px; padding: var(--wp--preset--spacing--30);
+	border-radius: 2px; padding: var(--wp--preset--spacing--30);
 	position: sticky; top: 1.5rem;
 }
 .zk-brief__head {
@@ -1361,7 +1367,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	right: 1.25rem;
 	bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
 	display: inline-flex; align-items: center;
-	height: 3.75rem; padding: 0; border-radius: 999px;
+	height: 3.75rem; padding: 0; border-radius: 2px;
 	background: var(--wp--preset--color--volt);
 	color: var(--wp--preset--color--void);
 	text-decoration: none;
@@ -1402,7 +1408,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-ping::after {
 	content: ""; position: absolute; inset: -2px;
 	border: 2px solid var(--wp--preset--color--volt);
-	border-radius: 999px; pointer-events: none; opacity: 0;
+	border-radius: 2px; pointer-events: none; opacity: 0;
 	/* A hairline of ink on both edges of the volt ring, so the ring carries its
 	 * own contrast rather than depending on what is behind it. The button is
 	 * fixed and floats over whatever scrolls past — paper on most of the site,
@@ -1500,4 +1506,233 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 }
 @media (max-width: 560px) {
 	.zk-address a { font-size: var(--wp--preset--font-size--xl); }
+}
+
+
+/* ============================================================ 1.13.0 === */
+
+/*
+ * Sections meet edge to edge. The block gap (1.25rem) applies between every
+ * top-level part and between the full-width bands in <main>, which left a
+ * white stripe under the header and between each dark section.
+ */
+.wp-site-blocks > * { margin-block-start: 0; }
+:where(main, .wp-block-post-content) > .wp-block-group.alignfull { margin-block-start: 0; }
+
+/*
+ * Page content rhythm, as in case studies: a heading gets space above it so
+ * each section reads as a block, and a page's h2 is a section title, not a
+ * second hero. Headings given an explicit size in the editor keep it.
+ */
+:where(.wp-block-post-content, .wp-block-post-content > .is-style-band) > h2.wp-block-heading:not(:first-child) {
+	margin-top: var(--wp--preset--spacing--50);
+}
+:where(.wp-block-post-content, .wp-block-post-content > .is-style-band) > h2.wp-block-heading:not([class*="-font-size"]) {
+	font-size: var(--wp--preset--font-size--xxl);
+}
+:where(.wp-block-post-content, .wp-block-post-content > .is-style-band) > h3.wp-block-heading:not(:first-child) {
+	margin-top: var(--wp--preset--spacing--40);
+}
+:where(.wp-block-post-content, .wp-block-post-content > .is-style-band) > .zk-num:not(:first-child) {
+	margin-top: var(--wp--preset--spacing--40); margin-bottom: .35rem;
+}
+:where(.wp-block-post-content, .wp-block-post-content > .is-style-band) > .zk-num + h3.wp-block-heading { margin-top: 0; }
+
+/*
+ * Touch targets (WCAG 2.5.8, 24px). Project tags are 15px-tall text links and
+ * footer links 19px; vertical padding on an inline link grows what you can tap
+ * without moving anything.
+ */
+.wp-block-post-terms a { padding-block: 5px; }
+.zk-footer a { padding-block: 3px; }
+
+/* ====================================================== 1.13.0 — register ===
+ *
+ * A more serious register: the same palette and copy, set like an engineering
+ * document rather than a launch page. Labels (nav, eyebrows, meta, tags,
+ * buttons) move to IBM Plex Mono in tracked capitals; headings drop from 800
+ * to 600; corners square off; hover states stop bouncing; frames get corner
+ * ticks; home-page sections are numbered. Volt is kept for one thing per
+ * view — the primary action and the highlighted words — not as decoration.
+ */
+
+:root { --zk-label-size: .72rem; --zk-label-track: .18em; }
+
+/* ------------------------------------------------------------ labels -- */
+
+.is-style-eyebrow,
+.zk-meta,
+.zk-status,
+.zk-mock__pill,
+.wp-block-post-terms,
+.wp-block-post-terms a,
+.zk-header .wp-block-navigation,
+.zk-footer .wp-block-navigation,
+.zk-facts dt,
+.zk-ping__label {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--zk-label-size);
+	font-weight: 500;
+	letter-spacing: var(--zk-label-track);
+	text-transform: uppercase;
+}
+.wp-block-post-terms a { font-size: inherit; }
+.zk-num:not(.zk-step .zk-num) {
+	font-family: var(--wp--preset--font-family--mono);
+	font-weight: 500; letter-spacing: var(--zk-label-track);
+}
+.zk-header .wp-block-navigation { font-size: .74rem; }
+.zk-header .wp-block-navigation a::after { height: 1px; }
+
+/* Eyebrows: a rule, not a bar. */
+.is-style-eyebrow::before { width: 2rem; height: 1px; }
+
+/* Home page: number the sections after the hero, as a document would. */
+.home main { counter-reset: zk-section; }
+.home main > .alignfull:not(:first-child) .is-style-eyebrow { counter-increment: zk-section; }
+.home main > .alignfull:not(:first-child) .is-style-eyebrow::before {
+	content: counter(zk-section, decimal-leading-zero);
+	width: auto; height: auto;
+	padding-right: 2.9rem;
+	background: linear-gradient(currentColor, currentColor) right center / 2rem 1px no-repeat;
+	color: var(--wp--preset--color--moss);
+}
+.home main > .zk-dark:not(:first-child) .is-style-eyebrow::before { color: var(--wp--preset--color--volt); }
+
+/* ----------------------------------------------------------- buttons -- */
+
+.wp-block-button__link,
+.zk-btn {
+	transition: background .2s, color .2s, border-color .2s;
+}
+.wp-block-button__link:hover, .zk-btn:hover { transform: none; }
+.zk-btn {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: .75rem; font-weight: 500;
+	letter-spacing: .16em; text-transform: uppercase;
+	padding: 1.05rem 1.6rem;
+}
+/* An arrow on the primary action says where it goes without another word. */
+.wp-block-button:not(.is-style-ghost) .wp-block-button__link::after {
+	content: "\2192"; margin-left: .7em; font-family: var(--wp--preset--font-family--sans);
+	letter-spacing: 0; display: inline-block; transition: transform .2s;
+}
+.wp-block-button:not(.is-style-ghost) .wp-block-button__link:hover::after { transform: translateX(3px); }
+
+/* ----------------------------------------------------- frames & cards -- */
+
+.wp-block-group.is-style-card,
+.wp-block-group.is-style-panel,
+.zk-mock,
+.zk-summary__figures li,
+.zk-brief-panel,
+.zk-quote {
+	position: relative;
+	box-shadow: none;
+}
+.wp-block-group.is-style-card:hover,
+.wp-block-group.is-style-panel:hover {
+	transform: none; box-shadow: none;
+}
+/* Corner ticks: top-left and bottom-right, like the registration marks on a
+   drawing. Moss on light, volt on dark. */
+.wp-block-group.is-style-card::before, .wp-block-group.is-style-card::after,
+.wp-block-group.is-style-panel::before, .wp-block-group.is-style-panel::after,
+.zk-mock::before, .zk-mock::after {
+	content: ""; position: absolute; width: 10px; height: 10px; pointer-events: none;
+	border: 0 solid var(--wp--preset--color--moss);
+}
+.wp-block-group.is-style-card::before, .wp-block-group.is-style-panel::before, .zk-mock::before {
+	top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px;
+}
+.wp-block-group.is-style-card::after, .wp-block-group.is-style-panel::after, .zk-mock::after {
+	right: -1px; bottom: -1px; border-right-width: 1px; border-bottom-width: 1px;
+}
+.zk-dark .wp-block-group.is-style-card::before, .zk-dark .wp-block-group.is-style-card::after,
+.wp-block-group.is-style-panel::before, .wp-block-group.is-style-panel::after,
+.zk-mock::before, .zk-mock::after { border-color: var(--wp--preset--color--volt); }
+.zk-mock { overflow: visible; box-shadow: none; }
+.zk-mock > :first-child { border-radius: 2px 2px 0 0; }
+
+/* Project images: a ruled frame, no float. */
+.zk-work .wp-block-post-featured-image { box-shadow: none; }
+.zk-work .wp-block-post-featured-image img { transition: opacity .3s; }
+.zk-case__media.zk-case__media { box-shadow: 0 24px 60px rgba(7, 8, 10, .22); }
+
+/* --------------------------------------------------------- facts strip -- */
+
+.zk-facts {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	margin: 0; padding: 0;
+	border: 1px solid var(--wp--preset--color--hairline);
+	position: relative;
+}
+.zk-facts::after {
+	content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px;
+	border: solid var(--wp--preset--color--volt); border-width: 0 1px 1px 0;
+}
+.zk-facts__cell {
+	padding: 1.15rem 1.3rem 1.25rem;
+	border-left: 1px solid var(--wp--preset--color--hairline);
+}
+.zk-facts__cell:first-child { border-left: 0; }
+.zk-facts dt { color: var(--wp--preset--color--mist); font-size: .66rem; margin: 0 0 .5rem; opacity: .8; }
+.zk-facts dd {
+	margin: 0; color: var(--wp--preset--color--paper);
+	font-size: var(--wp--preset--font-size--sm); line-height: 1.45;
+}
+@media (max-width: 1000px) {
+	.zk-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.zk-facts__cell { border-left: 0; border-top: 1px solid var(--wp--preset--color--hairline); }
+	.zk-facts__cell:nth-child(2n) { border-left: 1px solid var(--wp--preset--color--hairline); }
+	.zk-facts__cell:nth-child(-n+2) { border-top: 0; }
+	.zk-facts__cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+	.zk-facts__cell { padding: .9rem 1rem 1rem; }
+	.zk-facts dd { font-size: .84rem; }
+}
+
+/* ------------------------------------------------------- the ping tab -- */
+
+.zk-ping { box-shadow: 0 8px 24px rgba(7, 8, 10, .3); }
+.zk-ping:hover, .zk-ping:focus-visible { transform: none; }
+.zk-ping::after { border-radius: 2px; }
+
+/* --------------------------------------------------------- typography -- */
+
+/* Display weight is 600 throughout; the big numbers follow. */
+.zk-stat, .zk-step .zk-num { font-weight: 500; }
+body { font-feature-settings: "kern", "liga"; }
+.zk-hero h1 { letter-spacing: -.04em; }
+
+/* The hero facts sit at the foot of the hero, a full row below the actions. */
+.zk-hero__facts { margin-top: var(--wp--preset--spacing--60); }
+.zk-hero__facts .zk-facts { background: rgba(7, 8, 10, .55); backdrop-filter: blur(6px); }
+
+/*
+ * Constrained layouts centre every child with `margin-inline: auto !important`,
+ * so a 60ch lede in a 1280px section sat 240px in from its own headline. Same
+ * fix as the case-study hero: compute the left edge of the wide column.
+ */
+.is-layout-constrained > .zk-measure.zk-measure {
+	margin-left: max(0px, calc((100% - 1280px) / 2)) !important;
+	margin-right: auto !important;
+}
+
+/* Grid children are not a flow: the block gap pushed every step but the first
+   1.25rem down, so "01" stood higher than 02–04. */
+.zk-steps > *, .zk-services-grid > * { margin-block-start: 0; }
+
+/* The header action stays one compact line: no arrow, and on a phone less
+   tracking, so the logo, menu and button keep to a single row. The header
+   part sets its button's size inline, hence the !important. */
+.zk-header .wp-block-button:not(.is-style-ghost) .wp-block-button__link::after { content: none; }
+.zk-header .wp-block-button__link {
+	font-size: .7rem !important; padding: .75rem 1.15rem !important;
+}
+.zk-header .alignwide > .wp-block-group { flex-wrap: nowrap; }
+@media (max-width: 600px) {
+	.zk-header .wp-block-button__link { padding: .7rem .85rem !important; letter-spacing: .1em; font-size: .66rem !important; }
 }

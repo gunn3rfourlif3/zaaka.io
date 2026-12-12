@@ -28,9 +28,10 @@
 </div>
 <!-- /wp:buttons -->
 
-<!-- wp:paragraph {"className":"zk-scroll-cue","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-<p class="zk-scroll-cue" style="margin-top:var(--wp--preset--spacing--50)">Scroll</p>
-<!-- /wp:paragraph -->
+<!-- wp:html -->
+<div class="zk-hero__facts zk-reveal"><?php echo zaaka_studio_facts_markup(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></div>
+<!-- /wp:html -->
+
 
 </div>
 <!-- /wp:group -->
