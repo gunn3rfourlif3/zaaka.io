@@ -480,12 +480,23 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .zk-case__eyebrow .wp-block-post-terms a { text-decoration: none; color: inherit; }
 .zk-case__eyebrow .wp-block-post-terms a:hover { color: var(--wp--preset--color--volt); }
 
+/* WordPress gives constrained-layout children `margin-inline: auto !important`,
+   which outranks a plain `margin: 0` at any specificity. Narrower than the
+   column, the title and lede were being centred — 190px in from the eyebrow
+   and the image they belong to. They now sit on the wide column's left edge:
+   half of whatever the container has beyond --zk-case-wide, never less than 0.
+   --zk-case-wide must match the hero's wideSize in single-project.html. */
+.zk-case__hero { --zk-case-wide: 1180px; }
 .zk-case__title.zk-case__title {
 	margin: 0; max-width: 16ch;
+	margin-left: max(0px, calc((100% - var(--zk-case-wide)) / 2)) !important;
+	margin-right: auto !important;
 	color: var(--wp--preset--color--paper);
 }
 .zk-case__lede.zk-case__lede {
 	margin: 1.6rem 0 0; max-width: 54ch;
+	margin-left: max(0px, calc((100% - var(--zk-case-wide)) / 2)) !important;
+	margin-right: auto !important;
 	color: var(--wp--preset--color--mist);
 	line-height: 1.5; letter-spacing: -.012em;
 }

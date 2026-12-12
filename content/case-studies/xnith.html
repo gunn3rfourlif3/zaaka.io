@@ -1,5 +1,3 @@
-<!-- wp:zaaka/case-summary /-->
-
 <!-- wp:heading --><h2 class="wp-block-heading">What it is</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Xnith is a command centre for a ward-level ground operation in the 2026 South African municipal elections — 4,488 wards and 23,699 voting stations, built around one question: at 10:00 on election day, which station has gone quiet, and can it still be fixed by 12:00?</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>It takes ground reports, supply levels, incidents, service-delivery pressure and published results, and turns them into a ranked list of places worth sending someone. The view is mobile-first, because the people who need it on the day are not sitting at a desk.</p><!-- /wp:paragraph -->
@@ -16,5 +14,3 @@
 <!-- wp:heading --><h2 class="wp-block-heading">How it is built</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>PostgreSQL 16 and TypeScript on Node, with no framework and no build step beyond the compiler. The analytical work lives in the database as views rather than in application code, which is what makes it testable in isolation and fast enough to read live.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>Sessions are held in the database behind HttpOnly cookies, and every route is closed unless it is explicitly opened — so a route added in a hurry is private by default rather than public by accident. It runs on a single server with scheduled backups taken off the box, which is the right size for the load once the load is measured honestly.</p><!-- /wp:paragraph -->
-
-<!-- wp:zaaka/case-quote /-->

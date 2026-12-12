@@ -127,6 +127,9 @@ function zaaka_brief_form() {
 	?>
 	<div class="zk-brief-wrap zk-dark" id="brief">
 
+		<?php // The page opens on the first question by design; the h1 is for screen readers and search, which otherwise find a page with no title. ?>
+		<h1 class="screen-reader-text"><?php echo esc_html( get_the_title() ? get_the_title() : __( 'Start a brief', 'zaaka-studio' ) ); ?></h1>
+
 		<?php if ( 'email' === $status ) : ?>
 			<p class="zk-notice" role="alert"><?php esc_html_e( 'We need an email address to reply to — everything else is optional.', 'zaaka-studio' ); ?></p>
 		<?php elseif ( 'expired' === $status ) : ?>

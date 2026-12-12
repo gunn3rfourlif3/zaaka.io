@@ -1,0 +1,29 @@
+<!-- wp:heading --><h2 class="wp-block-heading">What it is</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Locare is a white-label property management platform for South African rental agencies. One system covers the whole rental lifecycle: leasing and tenant onboarding, rent collection reconciled into a double-entry ledger, trust accounting with owner statements and split payouts, maintenance, documents with e-signature, an owner portal, and a branded rentals site with an application funnel behind it.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Each agency runs it under its own name. Tenants and owners sign in at the agency's domain, in its colours, through its apps; the only place Locare's name appears is on the invoice the agency receives.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>It handles other people's money, which sets the standard for everything in it — POPIA-aligned data handling and PPRA-aware trust accounting are requirements, not features.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Scope</h2><!-- /wp:heading -->
+<!-- wp:list {"className":"is-style-ticks"} --><ul class="wp-block-list is-style-ticks">
+<!-- wp:list-item --><li>Leasing, renewals, escalations and renewal offers; existing leases imported rather than retyped</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li>Invoicing, online payments, DebiCheck debit orders and automatic reconciliation</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li>Trust accounting, deposits, owner statements and split payouts</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li>An owner portal, and branded tenant and landlord apps</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li>Maintenance from the tenant's request through work order to sign-off, and inspections</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li>Documents and e-signature, reports, CSV export and API keys</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li>Guided agency onboarding, role-based manuals, and a partner programme with vetted referral partners and commission tracking</li><!-- /wp:list-item -->
+</ul><!-- /wp:list -->
+<!-- wp:paragraph --><p>Priced in flat monthly bands by portfolio size, from smaller portfolios to multi-branch groups of 500 units and more.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Decisions worth naming</h2><!-- /wp:heading -->
+<!-- wp:list {"className":"is-style-ticks"} --><ul class="wp-block-list is-style-ticks">
+<!-- wp:list-item --><li><strong>Money is append-only.</strong> Every invoice, receipt, deposit and payout is a posting that cannot be edited after the fact, only reversed by another posting. That is the difference between software that reports on money and software an agency can be audited against.</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong>Tenancy is enforced twice.</strong> Every row carries the agency it belongs to. Postgres row-level security filters on it, and the application scopes every query to it independently, so a single missing policy cannot show one agency another agency's tenants.</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong>South Africa is a policy, not a fork.</strong> VAT, Rental Housing Act deposit rules and PPRA trust-account gating are market policies selected in configuration, and five South African payment providers sit behind one interface — so a new payment rail, or a second country, is an implementation rather than a rewrite.</li><!-- /wp:list-item -->
+<!-- wp:list-item --><li><strong>The agency's brand, all the way down.</strong> Domain, colours, rentals site and apps belong to the agency. White-label that stops at the logo is a theme; this is the product.</li><!-- /wp:list-item -->
+</ul><!-- /wp:list -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">How it is built</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>The core is a NestJS modular monolith on PostgreSQL, with Redis and BullMQ for work that should not hold up a request. Modules own their tables and never reach into each other's, so any one can be lifted out into its own service when measured load asks for it — and not before.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Agencies work in a Next.js back-office: rent rolls, billing runs, payment review and financial reporting. Tenants and landlords get native apps built with React Native and Expo, branded per agency rather than per platform.</p><!-- /wp:paragraph -->
+

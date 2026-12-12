@@ -49,8 +49,10 @@ on what it did, and most cannot be reconstructed afterwards:
   any figure quoted, not for publication.
 
 Add them in two places: the **Result figures** field (`figure | label`, one per
-line, real numbers only) and a closing section in the body. Paste this before
-the final `wp:zaaka/case-quote`, in the post's code editor:
+line, real numbers only) and a closing section in the body. Paste this at the end
+of the post's content, in the code editor. (The summary box and testimonial come
+from the project template; never paste those blocks into the body, or they
+render twice.)
 
 ```html
 <!-- wp:heading --><h2 class="wp-block-heading">On the day</h2><!-- /wp:heading -->

@@ -1,8 +1,9 @@
 # Cofifi and BuddhaPets — publishing checklist
 
-Body copy is in `cofifi.html` and `buddhapets.html`. Both now open with
-`wp:zaaka/case-summary` and end with `wp:zaaka/case-quote`; those render from
-post meta, so the blocks look empty in the editor until the fields below are set.
+Body copy is in `cofifi.html` and `buddhapets.html`. The project template adds
+the case-summary box and the testimonial itself, from the fields below — so the
+body copy must not include `wp:zaaka/case-summary` or `wp:zaaka/case-quote`, or
+they render twice.
 
 ## For each
 
