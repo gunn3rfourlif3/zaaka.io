@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZAAKA_VERSION', '1.11.3' );
+define( 'ZAAKA_VERSION', '1.12.0' );
 
 require_once get_template_directory() . '/inc/case-study.php';
 require_once get_template_directory() . '/inc/booking.php';
@@ -21,6 +21,8 @@ require_once get_template_directory() . '/inc/brief-email.php';
 require_once get_template_directory() . '/inc/mail.php';
 require_once get_template_directory() . '/inc/brief-form.php';
 require_once get_template_directory() . '/inc/ping.php';
+require_once get_template_directory() . '/inc/meta.php';
+require_once get_template_directory() . '/inc/hardening.php';
 
 /**
  * Theme supports.
@@ -161,6 +163,34 @@ function zaaka_register_project() {
 	);
 }
 add_action( 'init', 'zaaka_register_project' );
+
+/**
+ * Discipline and sector archives live under /work/, which the project post
+ * type also owns. WordPress adds the post type's rules first, and its
+ * attachment rule `work/[^/]+/([^/]+)/?$` matches `work/discipline/brand/`
+ * before the taxonomy's own rule is reached — so every term link on every
+ * project card 404'd, looking for an image attachment called "brand".
+ * Rules added at 'top' are matched before all of those.
+ */
+function zaaka_term_archive_rules() {
+	add_rewrite_rule( '^work/(discipline|sector)/(.+?)/page/([0-9]{1,})/?$', 'index.php?$matches[1]=$matches[2]&paged=$matches[3]', 'top' );
+	add_rewrite_rule( '^work/(discipline|sector)/(.+?)/?$', 'index.php?$matches[1]=$matches[2]', 'top' );
+}
+add_action( 'init', 'zaaka_term_archive_rules' );
+
+/**
+ * Rewrite rules are cached in the database and only rebuilt on a flush, which
+ * a replace-in-place theme upload never triggers. Flush once per theme
+ * version instead, so a rule change ships with the zip rather than needing a
+ * visit to Settings -> Permalinks afterwards.
+ */
+function zaaka_flush_rules_on_version_change() {
+	if ( get_option( 'zaaka_rewrite_version' ) !== ZAAKA_VERSION ) {
+		flush_rewrite_rules( false );
+		update_option( 'zaaka_rewrite_version', ZAAKA_VERSION, true );
+	}
+}
+add_action( 'init', 'zaaka_flush_rules_on_version_change', 99 );
 
 /**
  * Project meta, exposed to the block editor and the REST API so the fields can
