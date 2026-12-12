@@ -18,17 +18,18 @@
 <h2 class="wp-block-heading zk-reveal has-paper-color has-text-color has-xxxl-font-size">Locare</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"zk-reveal","textColor":"mist","fontSize":"lg","style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}}} -->
-<p class="zk-reveal has-mist-color has-text-color has-lg-font-size" style="margin-top:var(--wp--preset--spacing--20)">A property management platform that agencies run their entire business on — leasing, rent collection, trust accounting and maintenance in one system.</p>
+<p class="zk-reveal has-mist-color has-text-color has-lg-font-size" style="margin-top:var(--wp--preset--spacing--20)">A white-label property management platform South African agencies run their whole business on — leasing, rent collection, trust accounting, owner payouts and maintenance, under their own brand.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"zk-reveal","textColor":"mist","fontSize":"sm"} -->
-<p class="zk-reveal has-mist-color has-text-color has-sm-font-size">Invoicing reconciles automatically into a double-entry ledger. Owner payouts split and settle. Tenants and landlords get their own branded apps. It handles other people's money, so nothing about it could be approximate.</p>
+<p class="zk-reveal has-mist-color has-text-color has-sm-font-size">Rent reconciles into an append-only double-entry ledger, so the books can be audited rather than trusted. Owners get a live portal; tenants and landlords get apps in the agency's colours, on its own domain. It handles other people's money, so nothing about it could be approximate.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"zk-meta zk-reveal","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} -->
 <p class="zk-meta zk-reveal" style="margin-top:var(--wp--preset--spacing--30)">Our role — product, design, engineering, infrastructure</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons {"className":"zk-reveal","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} -->
 <div class="wp-block-buttons zk-reveal" style="margin-top:var(--wp--preset--spacing--30)">
-<!-- wp:button {"className":"is-style-ghost"} --><div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="https://www.locare.co.za" rel="noopener">View locare.co.za</a></div><!-- /wp:button -->
+<!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/work/locare/">Read the case study</a></div><!-- /wp:button -->
+<!-- wp:button {"className":"is-style-ghost"} --><div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="https://www.locare.co.za" rel="noopener">Visit locare.co.za</a></div><!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
 </div>
@@ -37,11 +38,12 @@
 <!-- wp:column {"verticalAlignment":"center","width":"45%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:45%">
 <!-- wp:html -->
-<div class="zk-mock zk-reveal" role="img" aria-label="Illustration of the Locare dashboard showing rent collection status and an arrears chart">
+<div class="zk-mock zk-reveal" role="img" aria-label="Illustration of the Locare back-office: rent reconciled, a DebiCheck collection, an owner payout settled, a maintenance request open, and monthly collections rising">
 	<div class="zk-mock__bar"><span class="zk-mock__dot"></span><span class="zk-mock__dot"></span><span class="zk-mock__dot"></span></div>
 	<div class="zk-mock__body">
 		<div class="zk-mock__row"><span>14 Rosebank Mews — rent received</span><span class="zk-mock__pill">Reconciled</span></div>
-		<div class="zk-mock__row"><span>Owner payout · March statement</span><span class="zk-mock__pill">Settled</span></div>
+		<div class="zk-mock__row"><span>Unit 4A — DebiCheck collection</span><span class="zk-mock__pill">Collected</span></div>
+		<div class="zk-mock__row"><span>Owner payout · monthly statement</span><span class="zk-mock__pill">Settled</span></div>
 		<div class="zk-mock__row"><span>Unit 7B — geyser leak reported</span><span class="zk-mock__pill zk-mock__pill--warn">Open</span></div>
 		<div class="zk-mock__chart">
 			<i style="height:38%"></i><i style="height:56%"></i><i style="height:44%"></i><i style="height:72%"></i>
