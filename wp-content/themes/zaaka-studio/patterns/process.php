@@ -17,7 +17,7 @@
 <!-- wp:heading {"level":2,"fontSize":"xxxl"} --><h2 class="wp-block-heading has-xxxl-font-size">Small team.<br>Short loops.<br>No hand-offs.</h2><!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"zk-process__aside","textColor":"muted","fontSize":"sm"} --><p class="zk-process__aside has-muted-color has-text-color has-sm-font-size">Four stages. The same two people through all of them.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"zk-process__aside","textColor":"muted","fontSize":"sm"} --><p class="zk-process__aside has-muted-color has-text-color has-sm-font-size">Four stages. The same team through all of them.</p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 
