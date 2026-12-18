@@ -157,6 +157,19 @@ function zaaka_register_case_blocks() {
 	);
 
 	register_block_type(
+		'zaaka/case-link',
+		array(
+			'api_version'     => 3,
+			'title'           => __( 'Case study live link', 'zaaka-studio' ),
+			'category'        => 'theme',
+			'editor_script'   => 'zaaka-case-blocks',
+			'uses_context'    => array( 'postId' ),
+			'supports'        => array( 'html' => false ),
+			'render_callback' => 'zaaka_render_case_link',
+		)
+	);
+
+	register_block_type(
 		'zaaka/case-quote',
 		array(
 			'api_version'     => 3,
@@ -264,4 +277,51 @@ function zaaka_render_case_quote( $attributes, $content, $block ) {
 
 	return '<figure class="zk-quote alignwide"><blockquote><p>' . nl2br( esc_html( $quote ) ) . '</p></blockquote>' .
 		'<figcaption>' . $cite . '</figcaption></figure>';
+}
+
+/**
+ * The link to the thing itself.
+ *
+ * A case study that describes a product and never lets you look at it is
+ * asking to be taken on trust. `zaaka_url` has been on the project since the
+ * post type was registered and nothing rendered it, so every case study was
+ * doing exactly that.
+ *
+ * The label is "Visit" rather than "Live": a project can be In build and still
+ * have a public page, and the status pill in the hero is the one place that
+ * should be making a claim about launch state.
+ *
+ * Renders nothing when the field is empty, like the two blocks above, so a
+ * project behind a login simply has no link rather than a dead one.
+ */
+function zaaka_render_case_link( $attributes, $content, $block ) {
+	$id = zaaka_case_post_id( $block );
+	if ( ! $id || 'project' !== get_post_type( $id ) ) {
+		return '';
+	}
+
+	$url = trim( (string) get_post_meta( $id, 'zaaka_url', true ) );
+	if ( '' === $url ) {
+		return '';
+	}
+
+	// esc_url() returns an empty string for a scheme it will not allow, which
+	// is the check as well as the escaping.
+	$href = esc_url( $url );
+	if ( '' === $href ) {
+		return '';
+	}
+
+	// Show the host, not the whole URL: shorter, and it is the part a reader
+	// recognises. Falls back to the URL if it cannot be parsed.
+	$host  = wp_parse_url( $url, PHP_URL_HOST );
+	$label = $host ? preg_replace( '/^www\./', '', $host ) : $url;
+
+	return '<p class="zk-case__link alignwide">' .
+		'<span class="zk-meta">' . esc_html__( 'Visit', 'zaaka-studio' ) . '</span>' .
+		'<a href="' . $href . '" target="_blank" rel="noopener noreferrer">' .
+		esc_html( $label ) .
+		'<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'zaaka-studio' ) . '</span>' .
+		'<span class="zk-case__link-arrow" aria-hidden="true">&#8599;</span>' .
+		'</a></p>';
 }

@@ -645,6 +645,24 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 	.zk-summary__grid { grid-template-columns: 1fr; }
 }
 
+/* Live link. Sits under the summary, above the long read. Understated on
+   purpose: it is a door out of the page, so it should be findable rather than
+   loud. Rendered only when the project has a Live URL. */
+.zk-case__link {
+	display: flex; align-items: baseline; flex-wrap: wrap;
+	gap: .9rem;
+	margin: 0 0 var(--wp--preset--spacing--50);
+}
+.zk-case__link a {
+	font-size: var(--wp--preset--font-size--lg);
+	color: var(--wp--preset--color--ink);
+	text-decoration-thickness: 1px;
+	text-underline-offset: .25em;
+}
+.zk-case__link a:hover,
+.zk-case__link a:focus-visible { color: var(--wp--preset--color--moss); }
+.zk-case__link-arrow { margin-left: .35em; }
+
 /* Testimonial. Only rendered when a real quote and name exist. */
 .zk-quote {
 	margin: var(--wp--preset--spacing--50) auto 0;
