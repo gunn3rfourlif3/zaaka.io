@@ -67,25 +67,28 @@ is your call, not a technical one. Setting a high order (6+) publishes it to
 
 ## Featured image
 
-`brand/chulo-featured.jpg` (1600×1000, 97 KB) — upload to the Media Library and
+`brand/chulo-featured.jpg` (1600×1000, 87 KB) — upload to the Media Library and
 set as the project's featured image. The work grid renders from the media item,
 not from the file in this repo. `brand/chulo-featured.png` is the lossless
 source.
 
-A capture of the live chulo.africa hero, the same approach as the Cofifi card:
-the landing page is the product's public face, so the card shows it rather than
-an interpretation of it. The crop keeps the whole navigation bar (wordmark
-included) and the whole phone mock, and trims the page's own empty band below
-the hero so the card doesn't read as a mistake.
+Built from the live chulo.africa hero rather than drawn from scratch, so the
+card carries the product's own type, colour and phone mock — but summarised for
+a portfolio grid, where a full-page capture reads as a screenshot of somebody
+else's website. The navigation bar is removed, the Chulo logo is lifted out of
+it and set large above the headline, and the lead paragraph and the two calls to
+action are dropped. What stays is the headline, the three claims under it
+(low-data default, tips in three currencies, Android first) and the phone mock.
 
-The amounts in the phone mock — the R20 tip, the KSh 4,850 cash-out — are sample
-figures, and the page labels them "Sample creator and amounts" in the capture
-itself. Nothing in the card claims real traction, which matters while the
-project's own Result figures are empty.
+The amounts in the mock — the R20 tip, the KSh 4,850 cash-out — are sample
+figures, and the page's own "Sample creator and amounts" caption is kept in
+frame deliberately. Nothing in the card claims real traction, which matters
+while the project's Result figures are empty.
 
-Recapture with `python3 tools/featured/chulo-card.py` (needs `playwright` and
-`pillow`) whenever the landing page changes. The crop box is one constant at the
-top of that script.
+Rebuild it with `python3 tools/featured/chulo-card.py` (needs `playwright` and
+`pillow`) whenever the landing page changes. If the page's markup changes, the
+selectors in that script are what breaks: `nav`, `#top`, `.lead`, `.ctas`,
+`.pays`, and the `#logo` sprite in the page's inline SVG.
 
 ## One flag — the Live URL
 
