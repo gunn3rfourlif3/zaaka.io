@@ -1,18 +1,16 @@
-# Chulo — publishing checklist
+# Chulo — published
 
-Body copy is in `chulo.html`. The project template adds the case-summary box and
-the testimonial itself, from the fields below — so the body copy must not include
-`wp:zaaka/case-summary` or `wp:zaaka/case-quote`, or they render twice. It
-doesn't; keep it that way if you edit it.
+**Live since 18 December 2026: https://zaaka.io/work/chulo/**
+Post ID 9200, featured image media ID 9199, slug `chulo`, order 2.
 
-**Projects → Add project →** paste `chulo.html` via the code editor (⋮ → Code
-editor), then set the fields below in the sidebar and the "Case study summary"
-box.
+`chulo.html` remains the source of the body copy. If it is edited here, the
+change has to be pasted into the post — the post content lives in the database,
+not in this repo. The project template adds the case-summary box and the
+testimonial itself, so the body copy must not include `wp:zaaka/case-summary` or
+`wp:zaaka/case-quote`, or they render twice. It doesn't; keep it that way.
 
 Source: `C:\xampp\htdocs\development\AF-all` (the repo README is the only
-documentation; everything in the case study is drawn from it). If the case study
-is edited in WordPress, mirror the change back into `chulo.html` — the post
-content lives in the database, not in this repo.
+documentation; everything in the case study is drawn from it).
 
 ## Fields
 
@@ -52,18 +50,23 @@ result". They are the same field. Set them once.
 as Xnith: a one-off term cuts against the narrowing to three sectors, and that is
 a positioning decision rather than a tagging one.
 
-## Order — this changes the homepage
+## Order — applied
 
-The homepage grid shows the **first four projects by menu_order ascending**, not
-the four most recent. Current orders: Locare 1, Uberfi 2, BuddhaPets 3, Cofifi 4;
-Xnith was added after the import file and its order isn't recorded here — check
-it before you set Chulo's.
+Chulo sits at order 2, so the homepage grid now reads **Xnith, Locare, Chulo,
+Uberfi**. BuddhaPets moved off the homepage and remains on `/work/`. Orders
+after the change:
 
-Giving Chulo order 3 puts it on the homepage and pushes one project off. That is
-defensible — it is the strongest recent mobile-and-payments proof in the
-portfolio, and the homepage currently leads with two e-commerce builds — but it
-is your call, not a technical one. Setting a high order (6+) publishes it to
-`/work/` without touching the homepage.
+| Order | Project |
+| --- | --- |
+| 0 | Xnith |
+| 1 | Locare |
+| 2 | **Chulo** |
+| 3 | Uberfi |
+| 4 | BuddhaPets |
+| 5 | Cofifi |
+
+To move it, change the project's Order field under Page Attributes; the grid
+takes the first four ascending.
 
 ## Featured image
 
@@ -92,24 +95,19 @@ selectors in that script are what breaks: `nav`, `#top`, `.lead`, `.ctas`,
 
 ## One flag — the Live URL
 
-**`chulo.africa` currently serves a coming-soon waitlist page, not the app or the
-share page.** A visitor who clicks through from the portfolio lands on a signup
-form with a headline, a phone mock-up and a WhatsApp-or-email field.
+`Live URL` is set to `https://chulo.africa`, which **currently serves a
+coming-soon waitlist page, not the app or the share page** — a signup form with
+a headline, a phone mock-up and a WhatsApp-or-email field.
 
-This is the same situation the 12 December review flagged for Cofifi, with one
-difference in Chulo's favour: the case study says "In build" and the body ends on
-a list of what is still open, so the waitlist page is roughly what a reader is led
-to expect. It is still worth a decision rather than a default:
+This was a decision, not an oversight. It is the same situation the 12 December
+review flagged for Cofifi, with one difference in Chulo's favour: the case study
+says "In build" and ends on a list of what is still open, so the waitlist page is
+roughly what a reader is led to expect. To undo it, empty the `Live URL` field —
+that hides the link and leaves the case study intact.
 
-- **Set it** if you are happy for the portfolio to drive signups to the waitlist.
-  It is a reasonable call — the page is well built and on-message.
-- **Leave it empty** if you would rather a prospect read the case study and
-  contact Zaaka than land on a form for a different product. Emptying `Live URL`
-  hides the link and leaves the case study intact; put it back on launch day.
-
-Either way, note that `single-project.html` does not currently render `zaaka_url`
-at all — that is an open item in `site-review-2026-12.md`, so today the field
-changes nothing on the page. Fix that first if the link is meant to be seen.
+Note also that `single-project.html` does not currently render `zaaka_url` at
+all — an open item in `site-review-2026-12.md` — so today the field changes
+nothing on the page. Fix that first if the link is meant to be seen.
 
 ## Still needed
 
